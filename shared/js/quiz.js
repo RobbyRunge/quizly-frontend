@@ -89,10 +89,10 @@ function createQuizLiItem(quiz) {
   let img = document.createElement("img");
   span.setAttribute(
     "onclick",
-    `window.location.href='/pages/quizoverview.html?id=${quiz.id}'`,
+    `window.location.href='/quizly/pages/quizoverview.html?id=${quiz.id}'`,
   );
   span.innerHTML = quiz.title;
-  img.src = "/assets/icons/delete.png";
+  img.src = "/quizly/assets/icons/delete_icon.png";
   img.alt = "delete quiz";
   img.classList.add("delete-icon");
   img.addEventListener("click", (e) => {
@@ -105,7 +105,7 @@ function createQuizLiItem(quiz) {
 }
 
 function generateNewQuiz() {
-  window.location.href = "/pages/library.html";
+  window.location.href = "/quizly/pages/library.html";
 }
 
 async function deleteQuiz(id) {
@@ -260,13 +260,13 @@ async function backToOverview() {
     });
 
     if (response.ok) {
-      window.location.href = `/pages/quizoverview.html?id=${quizId}`;
+      window.location.href = `/quizly/pages/quizoverview.html?id=${quizId}`;
     } else {
-      window.location.href = "/pages/library.html";
+      window.location.href = "/quizly/pages/library.html";
     }
   } catch (error) {
     console.error("Fehler beim Prüfen des Quiz:", error);
-    window.location.href = "/pages/library.html";
+    window.location.href = "/quizly/pages/library.html";
   }
 }
 
@@ -281,9 +281,9 @@ function showAnswers(bool) {
   const { correct, wrong } = getCorrectAndWrongAnswers();
 
   document.getElementById("correct-answers").innerHTML =
-    `<img src="/assets/icons/wright.png" alt="wright answer checkmark"> Correct answers: ${correct}`;
+    `<img src="/quizly/assets/icons/wright.png" alt="wright answer checkmark"> Correct answers: ${correct}`;
   document.getElementById("wrong-answers").innerHTML =
-    `<img src="/assets/icons/wrong.png" alt="wrong answer checkmark"> Wrong answers: ${wrong}`;
+    `<img src="/quizly/assets/icons/wrong.png" alt="wrong answer checkmark"> Wrong answers: ${wrong}`;
 
   generateAnswerList(bool);
 }
@@ -394,7 +394,7 @@ function createCorrectAnswerLine(correctAnswer) {
  */
 function createStatusImage(isCorrect) {
   const img = document.createElement("img");
-  img.src = isCorrect ? "/assets/icons/wright.png" : "/assets/icons/wrong.png";
+  img.src = isCorrect ? "/quizly/assets/icons/wright.png" : "/quizly/assets/icons/wrong.png";
   img.alt = isCorrect ? "correct checkmark" : "wrong checkmark";
   return img;
 }

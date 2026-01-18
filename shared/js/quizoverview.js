@@ -107,11 +107,11 @@ function setupInputTracking(inputElement, iconElement, key) {
   let timeoutId;
 
   inputElement.addEventListener("keydown", function () {
-    iconElement.src = "/assets/icons/input_pen_green.png";
+    iconElement.src = "/quizly/assets/icons/input_pen_green.png";
     clearTimeout(timeoutId);
 
     timeoutId = setTimeout(() => {
-      iconElement.src = "/assets/icons/green_hook.png";
+      iconElement.src = "/quizly/assets/icons/green_hook.png";
       CURRENTQUIZ[key] = inputElement.value;
       let id = CURRENTQUIZ.id;
       updateQuiz(id, CURRENTQUIZ);
@@ -124,16 +124,16 @@ function setupInputTracking(inputElement, iconElement, key) {
  */
 function goToQuiz() {
   let id = CURRENTQUIZ.id;
-  window.location.href = `/pages/quiz.html?id=${id}`;
+  window.location.href = `/quizly/pages/quiz.html?id=${id}`;
 }
 
 function changeOverviewToQuiz(id) {
-  window.location.href = `/pages/quizoverview.html?id=${id}`;
+  window.location.href = `/quizly/pages/quizoverview.html?id=${id}`;
 }
 
 function seeAll() {
   let isOverview = true;
   let id = CURRENTQUIZ.id;
   window.location.href =
-    "/pages/quiz.html?id=" + id + "&isOverview=" + isOverview;
+    "/quizly/pages/quiz.html?id=" + id + "&isOverview=" + isOverview;
 }

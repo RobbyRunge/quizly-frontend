@@ -82,7 +82,7 @@ async function loginUser(event) {
 
     showToastMessage(false, "Login successful");
     setTimeout(() => {
-      window.location.href = "/pages/library.html";
+      window.location.href = "/quizly/pages/library.html";
     }, 2000);
   } catch (error) {
     showToastMessage(true, `Network error: ${error.message}`);
@@ -118,7 +118,7 @@ async function signUpUser(event) {
 
     showToastMessage(false, "Register successful");
     setTimeout(() => {
-      window.location.href = "/pages/login.html";
+      window.location.href = "/quizly/pages/login.html";
     }, 2000);
   } catch (error) {
     showToastMessage(true, `Network error: ${error.message}`);
@@ -137,7 +137,7 @@ async function logOut() {
     });
     showToastMessage(false, "Logout successfully!");
     setTimeout(() => {
-      window.location.href = "/pages/login.html";
+      window.location.href = "/quizly/pages/login.html";
     }, 2000);
   } catch (error) {
     showToastMessage(true, ["Logout error"]);
@@ -244,11 +244,11 @@ function clearError(input) {
 function togglePasswordVisibility(input, icon) {
   if (input.type === "password") {
     input.type = "text";
-    icon.src = "/assets/icons/visibility.svg";
+    icon.src = "/quizly/assets/icons/visibility.svg";
     icon.alt = "picture of an open eye";
   } else {
     input.type = "password";
-    icon.src = "/assets/icons/visibility_off.svg";
+    icon.src = "/quizly/assets/icons/visibility_off.svg";
     icon.alt = "picture of a closed eye";
   }
 }
@@ -260,13 +260,13 @@ async function checkAuth() {
     });
 
     if (response.status === 401) {
-      window.location.href = "/pages/login.html";
+      window.location.href = "/quizly/pages/login.html";
       return;
     }
 
     const data = await response.json();
     return data;
   } catch (error) {
-    window.location.href = "/pages/login.html";
+    window.location.href = "/quizly/pages/login.html";
   }
 }
